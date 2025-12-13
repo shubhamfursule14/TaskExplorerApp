@@ -1,20 +1,30 @@
 import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { NavigationContainer } from '@react-navigation/native';
+import { createNativeStackNavigator } from '@react-navigation/native-stack';
+
+import './notificationConfic'
+import WebViewScreen from './src/webViewScreen';
+import VideoPlayerScreen from './src/VideoPlayerScreen';
+
+const Stack = createNativeStackNavigator();
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.js to start working on your app!</Text>
+    <NavigationContainer>
+      <Stack.Navigator>
+        <Stack.Screen 
+          name="WebViewPage" 
+          component={WebViewScreen} 
+          options={{ title: "WebView + Notifications" }}
+        />
+        <Stack.Screen 
+          name="VideoPlayerPage" 
+          component={VideoPlayerScreen} 
+          options={{ title: "HLS Video Player" }}
+        />
+      </Stack.Navigator>
+
       <StatusBar style="auto" />
-    </View>
+    </NavigationContainer>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
