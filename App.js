@@ -3,8 +3,8 @@ import { NavigationContainer } from '@react-navigation/native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
 
 import './notificationConfic'
-import WebViewScreen from './src/webViewScreen';
-import VideoPlayerScreen from './src/VideoPlayerScreen';
+import HomeScreen from './src/screens/HomeScreen';
+import DetailScreen from './src/screens/DetailScreen';
 
 const Stack = createNativeStackNavigator();
 
@@ -12,16 +12,8 @@ export default function App() {
   return (
     <NavigationContainer>
       <Stack.Navigator>
-        <Stack.Screen 
-          name="WebViewPage" 
-          component={WebViewScreen} 
-          options={{ title: "WebView + Notifications" }}
-        />
-        <Stack.Screen 
-          name="VideoPlayerPage" 
-          component={VideoPlayerScreen} 
-          options={{ title: "HLS Video Player" }}
-        />
+                <Stack.Screen name="Home" component={HomeScreen} />
+        <Stack.Screen name="Details" component={DetailScreen} />
       </Stack.Navigator>
 
       <StatusBar style="auto" />
